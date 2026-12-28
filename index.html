@@ -119,6 +119,19 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 <script>try{var t=localStorage.getItem("ob-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="titelschrift">/* Titel als Bild in Hatton Semibold (Canva), Farbe kommt aus der Seite */
+.ht{display:inline-block;vertical-align:top;max-width:100%;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;background:currentColor;-webkit-mask:var(--t) 0 0/100% 100% no-repeat;mask:var(--t) 0 0/100% 100% no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+.hs{word-spacing:.12em}
+.ht-basic{--t:url(titel/basic.png);width:2.598em;aspect-ratio:3.330/1.237}
+.ht-evangelium{--t:url(titel/evangelium.png);width:5.606em;aspect-ratio:7.188/1.237}
+.ht-die-bibel{--t:url(titel/die-bibel.png);width:4.060em;aspect-ratio:5.205/1.237}
+.ht-gebet{--t:url(titel/gebet.png);width:3.855em;aspect-ratio:4.942/1.237}
+.ht-anbetung{--t:url(titel/anbetung.png);width:4.798em;aspect-ratio:6.152/1.237}
+.ht-kirche{--t:url(titel/kirche.png);width:3.381em;aspect-ratio:4.335/1.237}
+</style>
+<script>/* Titelbilder fuer Ueberschriften, die per Code entstehen */
+var TITEL={"Evangelium": "<span class=\"ht ht-evangelium\">Evangelium</span>", "Die Bibel": "<span class=\"ht ht-die-bibel\">Die Bibel</span>", "Gebet & Anbetung": "<span class=\"ht ht-gebet\">Gebet &amp;</span><span class=\"hs\"> </span><span class=\"ht ht-anbetung\">Anbetung</span>", "Kirche": "<span class=\"ht ht-kirche\">Kirche</span>"};
+function titelHtml(t){return TITEL[t]||String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</script>
 </head>
 <body>
 <main>
@@ -128,7 +141,7 @@ button{font:inherit;cursor:pointer}
       <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
     </button></div>
-    <div class="title-big">Basic</div>
+    <div class="title-big"><span class="ht ht-basic">Basic</span></div>
     <div class="subtitle">Grundlagen des christlichen Glaubens</div>
     <p class="steps-hint">BASIC ist Teil der KFL-STEPS – mehr dazu auf <a href="https://steps.kirchefuerlippstadt.de" target="_blank" rel="noopener">steps.kirchefuerlippstadt.de</a>.</p>
     <div class="meta">
@@ -197,7 +210,7 @@ button{font:inherit;cursor:pointer}
     S.cur = i; save();
     var d = DAYS[i], n = i+1;
     $("daylabel").textContent = "Video " + n + " von " + DAYS.length;
-    $("daytitle").textContent = d.t;
+    $("daytitle").innerHTML = titelHtml(d.t);
     $("daysub").textContent = d.sub;
     $("dayvideo").innerHTML = '<button type="button" class="yt-load" aria-label="Video „'+esc(d.t)+'“ abspielen"><span class="yt-play">'+PLAY+'</span><span class="yt-title">'+esc(d.t)+'</span><span class="yt-dur">ca. '+d.min+' Min.</span><span class="yt-note">Zum Abspielen wird das Video von YouTube geladen. Dabei werden Daten an YouTube (Google) übertragen.</span></button>';
     $("dayvideo").setAttribute("data-yt", d.yt);
